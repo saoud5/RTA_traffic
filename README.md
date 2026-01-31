@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dubai School Zone Traffic Management & Booking System
+
+A modern, government-integrated web application for Dubai-based school zone traffic management and slot booking. Built with **Next.js 16**, **TypeScript**, **Tailwind CSS**, and **Leaflet** for maps.
+
+## Features
+
+- **Phone-only authentication** — OTP-based login (no passwords)
+- **Morning & Evening slot booking** — 6:30–9:30 AM and 3:00–5:00 PM
+- **AI congestion indicators** — Low (green), Medium (yellow), High (red) per slot
+- **School search & interactive map** — Pickup/drop-off points, school zones
+- **RTA integration (mock)** — Vehicle plate & driving license verification
+- **English / Arabic (RTL)** — Full language support
+- **Account management** — Preferred location, bookings, notifications
+- **Admin dashboard** — Bookings analytics, slot management concept
+- **Help & FAQs** — Support and emergency contacts
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+cd dubai-school-traffic
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You'll be redirected to the login page.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Login (Mock)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Enter any UAE phone number (e.g. `501234567`)
+- OTP: enter any **6-digit code** (e.g. `123456`) — mock accepts all valid-length codes
 
-## Learn More
+### Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/           # Next.js App Router pages
+│   ├── login/     # OTP login
+│   ├── account/   # Profile, RTA verification, bookings
+│   ├── help/      # FAQs, support
+│   └── admin/     # Admin dashboard
+├── components/    # Reusable UI
+├── context/       # Language (i18n) context
+├── lib/           # Constants, mock schools, mock services
+└── store/         # Zustand auth & app state
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS v4
+- **State:** Zustand (persisted)
+- **Maps:** Leaflet + react-leaflet (OpenStreetMap)
+- **Icons:** Lucide React
 
-## Deploy on Vercel
+## Production Considerations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Replace mock OTP with real SMS gateway (Twilio, etc.)
+- Replace mock RTA APIs with real RTA integration
+- Add real map provider (Google Maps / Mapbox) for production traffic layers
+- Add backend API for bookings and real-time slot availability
+- Add role-based access for admin dashboard
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Design
+
+Dubai RTA / Smart Government aesthetic: gold accents (`#c9a227`), navy secondary, clean typography, high contrast, mobile-first.
+
+---
+
+Dubai Road & Transport Authority • Smart Dubai
